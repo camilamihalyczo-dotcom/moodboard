@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moodboard — Instalación interactiva · TP2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0e0e0e;
+    color: #f0ede8;
+    min-height: 100vh;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .mb-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .mb-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 10px;
+  }
+
+  .mb-title {
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .mb-desc {
+    font-size: 13px;
+    color: #888;
+    font-weight: 300;
+  }
+
+  /* CONCEPT CARD */
+  .concept {
+    margin-bottom: 2.5rem;
+    border-radius: 12px;
+    border: 0.5px solid #2a2a2a;
+    overflow: hidden;
+    background: #161616;
+  }
+
+  .concept-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 1rem 1.25rem 0.9rem;
+    border-bottom: 0.5px solid #2a2a2a;
+  }
+
+  .concept-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 3px 9px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .concept-name {
+    font-size: 15px;
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .concept-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: #666;
+  }
+
+  /* IMAGE GRID */
+  .concept-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .img-cell {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border-right: 0.5px solid #2a2a2a;
+  }
+
+  .img-cell:last-child {
+    border-right: none;
+  }
+
+  .img-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.7) brightness(0.85);
+    transition: filter 0.4s ease;
+    cursor: pointer;
+  }
+
+  .img-cell:hover img {
+    filter: saturate(1) brightness(0.95);
+  }
+
+  .img-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 10px 8px;
+    font-size: 10px;
+    font-family: 'Space Mono', monospace;
+    line-height: 1.3;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
+  }
+
+  /* FOOTER PILLS */
+  .concept-footer {
+    padding: 0.75rem 1.25rem;
+    border-top: 0.5px solid #2a2a2a;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .pill {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 0.5px solid #333;
+    color: #888;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* CONCEPTO 1 — violeta */
+  .c1 .concept-num { background: #1e1a3a; color: #a89ee8; }
+  .c1 .img-label { color: #d4cef5; }
+  .c1 .concept-name { color: #c4bcf0; }
+
+  /* CONCEPTO 2 — teal */
+  .c2 .concept-num { background: #0d2420; color: #5dcaa5; }
+  .c2 .img-label { color: #9fe1cb; }
+  .c2 .concept-name { color: #7dd4b8; }
+
+  /* CONCEPTO 3 — coral/pink */
+  .c3 .concept-num { background: #2a101a; color: #e0789a; }
+  .c3 .img-label { color: #f4c0d1; }
+  .c3 .concept-name { color: #e893b0; }
+
+  /* FOOTER */
+  .mb-footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 600px) {
+    .concept-tag { display: none; }
+    .concept-body { grid-template-columns: 1fr; }
+    .img-cell { border-right: none; border-bottom: 0.5px solid #2a2a2a; }
+    .img-cell:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="mb-header">
+    <div class="mb-eyebrow">TP2 · Artes Multimediales 2</div>
+    <h1 class="mb-title">Moodboard — tres conceptos</h1>
+    <p class="mb-desc">De Netianas al espacio físico · cuerpo, género y tecnología</p>
+  </header>
+
+  <!-- CONCEPTO 1 -->
+  <article class="concept c1">
+    <div class="concept-header">
+      <span class="concept-num">01</span>
+      <span class="concept-name">Cuerpo en cuarentena de datos</span>
+      <span class="concept-tag">Lynn Hershman Leeson · Donna Haraway · Zafra</span>
+    </div>
+    <div class="concept-body">
+      <div class="img-cell">
+        <img src="img/c1-1.jpg" alt="Lynn Hershman Leeson — Agent Ruby" />
+        <div class="img-label">el cuerpo escaneado</div>
+      </div>
+      <div class="img-cell">
+        <img src="img/c1-2.jpg" alt="Lynn Hershman Leeson — LORNA" />
+        <div class="img-label">el cuerpo vigilado</div>
+      </div>
+      <div class="img-cell">
+        <img src="img/c1-3.jpg" alt="Lynn Hershman Leeson — Infinity Engine / Room #8" />
+        <div class="img-label">el cuerpo vendido como dato</div>
+      </div>
+    </div>
+    <div class="concept-footer">
+      <span class="pill">sensor capacitivo</span>
+      <span class="pill">voz cyborg</span>
+      <span class="pill">pitch shift / vocoder</span>
+      <span class="pill">lenguaje técnico + íntimo</span>
+      <div style="font-size: 11px; color: #888; margin-top: 10px; line-height: 1.4;">
+        • Agent Ruby (1998–2002)<br>
+        • LORNA (1983–1984)<br>
+        • Infinity Engine / Room #8 (2006–2018)
+      </div>
+    </div>
+  </article>
+
+  <!-- CONCEPTO 2 -->
+  <article class="concept c2">
+    <div class="concept-header">
+      <span class="concept-num">02</span>
+      <span class="concept-name">Jardín sintético</span>
+      <span class="concept-tag">Eduardo Kac · ecofeminismo · bioarte</span>
+    </div>
+    <div class="concept-body">
+      <div class="img-cell">
+        <img src="img/c2-1.jpg" alt="Eduardo Kac — The Eighth Day" />
+        <div class="img-label">lo natural que vuelve a hablar</div>
+      </div>
+      <div class="img-cell">
+        <img src="img/c2-2.jpg" alt="Eduardo Kac — Génesis" />
+        <div class="img-label">la naturaleza que ya no es opuesta</div>
+      </div>
+      <div class="img-cell">
+        <img src="img/c2-3.jpg" alt="Eduardo Kac — Teleporting an Unknown State" />
+        <div class="img-label">lo artificial que crece</div>
+      </div>
+    </div>
+    <div class="concept-footer">
+      <span class="pill">objetos reciclados</span>
+      <span class="pill">voz orgánica</span>
+      <span class="pill">sensor de toque oculto</span>
+      <span class="pill">montaje en piso</span>
+      <div style="font-size: 11px; color: #888; margin-top: 10px; line-height: 1.4;">
+        • The Eighth Day (2000–2001)<br>
+        • Génesis (1999)<br>
+        • Teleporting an Unknown State (1994–1996) 
+      </div>
+    </div>
+  </article>
+
+  <!-- CONCEPTO 3 -->
+  <article class="concept c3">
+    <div class="concept-header">
+      <span class="concept-num">03</span>
+      <span class="concept-name">Glitch corporal</span>
+      <span class="concept-tag">Legacy Russell · VNS Matrix · cyberpunk feminista</span>
+    </div>
+    <div class="concept-body">
+      <div class="img-cell">
+        <img src="img/c3-1.jpg" alt="Legacy Russell — Glitch Feminism: A Manifesto" />
+        <div class="img-label">la versión vigilada</div>
+      </div>
+      <div class="img-cell">
+        <img src="img/c3-2.jpg" alt="Ghost in the Shell" />
+        <div class="img-label">la versión deseada</div>
+      </div>
+      <div class="img-cell">
+        <img src="img/c3-3.jpg" alt="VNS Matrix — Cyberfeminist Manifesto for the 21st Century" />
+        <div class="img-label">la versión que se rebela</div>
+      </div>
+    </div>
+    <div class="concept-footer">
+      <span class="pill">luz neón / LED</span>
+      <span class="pill">glitch visual</span>
+      <span class="pill">relato no lineal</span>
+      <span class="pill">rizoma · fragmentación</span>
+      <div style="font-size: 11px; color: #888; margin-top: 10px; line-height: 1.4;">
+        • Glitch Feminism: A Manifesto (2020)<br>
+        • Ghost in the Shell (1995)<br>
+        • Cyberfeminist Manifesto for the 21st Century (1991)
+      </div>
+    </div>
+  </article>
+
+  <footer class="mb-footer">
+    artes multimediales 2 · tp2 · instalación interactiva
+  </footer>
+
+</div>
+
+
+
+</body>
+</html>
